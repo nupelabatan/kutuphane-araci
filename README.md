@@ -165,3 +165,27 @@ Projenin ders içeriğine uygun, sade, anlaşılır ve açıklanabilir bir yapı
 
 Bu proje Python dersi kapsamında bireysel laboratuvar
 projesi olarak hazırlanmıştır.
+## İlişkisel Veri Modeli
+
+```mermaid
+erDiagram
+    UYELER ||--o{ ODUNC : "odunc alir"
+    KITAPLAR ||--o{ ODUNC : "odunc verilir"
+
+    UYELER {
+        string uye_id PK
+        string ad_soyad
+    }
+
+    KITAPLAR {
+        string kitap_id PK
+        string ad
+        string yazar
+    }
+
+    ODUNC {
+        string uye_id FK
+        string kitap_id FK
+        date alis_tarihi
+    }
+```
