@@ -18,7 +18,7 @@ def csv_oku(
     basliklar: list[str],
     donustur: Callable[[dict[str, str]], T]
 ) -> list[T]:
-    """CSV kayıtlarını okur ve geçersiz satırları atlar."""
+    
 
     kayitlar = []
     hatali_sayisi = 0
