@@ -6,6 +6,22 @@ from .model import Uye, Kitap, Odunc
 from .rapor import metin_raporu, uye_cezasi, json_raporu
 
 
+def kitap_ara(kitaplar: list[Kitap], aranan: str) -> list[Kitap]:
+    """Kitap adına göre arama yapar."""
+
+    sonuclar = []
+    aranan = aranan.strip().casefold()
+
+    if not aranan:
+        return sonuclar
+
+    for kitap in kitaplar:
+        if aranan in kitap.ad.casefold():
+            sonuclar.append(kitap)
+
+    return sonuclar
+
+
 def menu_goster() -> None:
     """Kullanıcıya işlem seçeneklerini gösterir."""
 
@@ -16,6 +32,7 @@ def menu_goster() -> None:
     print("4. Gecikme raporunu göster")
     print("5. Üye cezasını hesapla")
     print("6. JSON raporu oluştur")
+    print("7. Kitap adına göre ara")
     print("0. Çıkış")
     print("==================================")
 
@@ -72,6 +89,20 @@ def menu_calistir(
                 dosya_adi += ".json"
 
             json_raporu(kayitlar, bugun, dosya_adi)
+
+        elif secim == "7":
+            aranan = input("Aranacak kitap adı: ")
+            sonuclar = kitap_ara(kitaplar, aranan)
+
+            if sonuclar:
+                print("\nARAMA SONUÇLARI")
+
+                for kitap in sonuclar:
+                    print(kitap.bilgi_goster())
+
+                print(f"Bulunan kitap sayısı: {len(sonuclar)}")
+            else:
+                print("Aranan kitap bulunamadı.")
 
         elif secim == "0":
             print("Program kapatılıyor. İyi günler!")
